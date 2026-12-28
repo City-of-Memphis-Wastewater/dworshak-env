@@ -91,6 +91,23 @@ markers = [
     "argparse: tests for the argparse-based fallback CLI",
     "core: test for the core.py functions of the package."
 ]
+
 filterwarnings = [
     "ignore:The 'is_flag' and 'flag_value' parameters are not supported by Typer:DeprecationWarning",
 ]
+
+[tool.black]
+line-length = 100
+target-version = ["py37"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"
+pythonVersion = "3.10"
+venvPath = "."
+venv = ".venv"
