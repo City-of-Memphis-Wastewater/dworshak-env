@@ -9,6 +9,8 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ## [0.1.9] – 2026-12-28
 ### Changed:
 - Lint with flake8, black, isort, and pyright.
+- Add TYPE_CHECKING exposure in __init__.py
+- Add __init__.pyi and empty py.typed file for typing.
 
 ---
 
