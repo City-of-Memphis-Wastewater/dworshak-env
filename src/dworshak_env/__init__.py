@@ -1,6 +1,6 @@
 # src/dworshak_env/__init__.py
 __all__ = [
-    "DowrshakEnv",
+    "DworshakEnv",
     "dworshak_env"
     ]
 
