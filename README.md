@@ -47,6 +47,16 @@ env = DworshakEnv(defaults=defaults)
 print(env.get("API_URL"))  # returns the default if not set in environment
 ```
 
+### Env file structure
+
+`dworshak-env` uses os.getenv to retrieve values. 
+
+You can reliably make a value `None` by commenting out the line with a pound-sign. 
+
+```.env
+# IGNORE_THIS_VAR = ""
+```
+
 ---
 
 ## Philosophy
