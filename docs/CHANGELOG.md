@@ -6,6 +6,12 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.1.9] – 2026-12-28
+### Changed:
+- Lint with flake8, black, isort, and pyright.
+
+---
+
 ## [0.1.8] – 2026-06-04
 ### Changed:
 - Logging improved to handle verbose and debug flags, and removed from redundant CLI commands.
