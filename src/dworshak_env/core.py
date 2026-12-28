@@ -1,28 +1,32 @@
 # src/dworshak_env/core.py
 from __future__ import annotations
+
+import logging
 import os
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, Optional, List
-import logging
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
 
+
 class DworshakEnv:
     def __init__(
-        self, 
-        path: str | Path | None = None, 
-        defaults: Optional[Dict[str, str]] = None, # secondary fallback value is a value not in the .env file
-        debug: bool = False
+        self,
+        path: str | Path | None = None,
+        defaults: Optional[
+            Dict[str, str]
+        ] = None,  # secondary fallback value is a value not in the .env file
+        debug: bool = False,
     ):
         """
         Manages environment variables with fallback to a .env file.
-        
+
         Args:
             path: Path to the .env file. Defaults to '.env' in the current directory.
             defaults: Hardcoded fallbacks if key is missing from os.environ and file.
         """
-        #if debug:
+        # if debug:
         #    logger.setLevel(logging.DEBUG)
 
         self.path = Path(path) if path else Path(".env")
@@ -39,14 +43,14 @@ class DworshakEnv:
         env_dict = {}
         if not self.path.exists():
             return env_dict
-        
+
         try:
             with open(self.path, "r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
                     if not line or line.startswith("#") or "=" not in line:
                         continue
-                    
+
                     k, v = line.split("=", 1)
                     # Handle basic quoting and whitespace
                     k = k.strip()
@@ -54,7 +58,7 @@ class DworshakEnv:
                     env_dict[k] = v
         except Exception as e:
             logger.warning(f"Failed to read .env at {self.path}: {e}")
-            
+
         return env_dict
 
     def _save(self, env_dict: Dict[str, str]):
@@ -67,10 +71,7 @@ class DworshakEnv:
 
         # Create a temporary file in the same directory to ensure it's on the same partition
         with tempfile.NamedTemporaryFile(
-            mode="w", 
-            dir=dir_name, 
-            delete=False, 
-            encoding="utf-8"
+            mode="w", dir=dir_name, delete=False, encoding="utf-8"
         ) as tf:
             for k, v in env_dict.items():
                 tf.write(f"{k}={v}\n")
@@ -86,7 +87,7 @@ class DworshakEnv:
 
     def get(self, key: str, default: Any = None) -> Any:
         """
-        Retrieves a value based on priority: 
+        Retrieves a value based on priority:
         1. os.environ
         2. .env file
         3. Local defaults dictionary
@@ -95,30 +96,25 @@ class DworshakEnv:
         val = os.getenv(key)
         if val is not None:
             return val
-        
+
         file_values = self.load()
         if key in file_values:
             return file_values[key]
-        
+
         if key in self.defaults:
             return self.defaults[key]
-            
+
         return default
 
-    def set(
-        self, 
-        key: str, 
-        value: str, 
-        overwrite: bool = True
-    ) -> str:
+    def set(self, key: str, value: str, overwrite: bool = True) -> str:
         """
-        Updates the .env file with the provided value. 
+        Updates the .env file with the provided value.
         """
         if value is None:
             return None
-        
+
         current_val = self.get(key)
-        
+
         # Only proceed if we are creating a new key OR overwriting an existing one
         if current_val is None or overwrite:
             data = self.load()
@@ -127,7 +123,7 @@ class DworshakEnv:
             # Synchronize current process environment
             os.environ[key] = str(value)
             return str(value)
-            
+
         return str(current_val)
 
     def remove(self, key: str) -> bool:
@@ -138,13 +134,13 @@ class DworshakEnv:
         data = self.load()
         if key not in data:
             return False
-            
+
         del data[key]
         self._save(data)
-        
+
         if key in os.environ:
             del os.environ[key]
-            
+
         return True
 
     def list_entries(self) -> List[str]:
@@ -153,7 +149,8 @@ class DworshakEnv:
         """
         data = self.load()
         return sorted(list(data.keys()))
-    
+
+
 def dworshak_env(key: str, default: Any = None, **kwargs) -> Any:
     """
     Functional wrapper for DworshakEnv.get.

@@ -1,28 +1,25 @@
 # src/dworshak_env/__main__.py
-"""
-Entry point for the dworshak-env Rich/Typer CLI.
-"""
-TYPERSUCCESS=None
-try:
-    import typer
-    TYPERSUCCESS=True
-except (ImportError, ModuleNotFoundError):
-    TYPERSUCCESS=False
+"""Entry point for the dworshak-env Rich/Typer CLI."""
 
-if TYPERSUCCESS:
-    # Attempt to use the feature-rich CLI
-    from .cli import app
-    def run():
-        app()
-else:
-    import sys
-    def run():
+import sys
+
+try:
+    import typer  # noqa: F401
+except ImportError:
+
+    def run() -> None:
         print(
             "Please install this package with the 'typer' extra to utilize the CLI.",
-            file=sys.stderr
+            file=sys.stderr,
         )
         sys.exit(1)
+
+else:
+    from .cli import app
+
+    def run() -> None:
+        app()
+
+
 if __name__ == "__main__":
     run()
-
-
