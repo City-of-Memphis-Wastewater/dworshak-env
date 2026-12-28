@@ -24,7 +24,7 @@ from .logging_setup import configure_logging_for_application
 add_typer_helptree = None
 try:
     from typer_helptree import add_typer_helptree
-except Exception:
+except ImportError:
     pass
 
 console = Console(stderr=True)
