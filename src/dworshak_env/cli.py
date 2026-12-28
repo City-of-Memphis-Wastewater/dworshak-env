@@ -17,17 +17,17 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-add_typer_helptree = None
-try:
-    from typer_helptree import add_typer_helptree
-except:
-    pass
 from ._version import __version__
 from .core import DworshakEnv
 from .logging_setup import configure_logging_for_application
 
-console = Console(stderr=True)
+add_typer_helptree = None
+try:
+    from typer_helptree import add_typer_helptree
+except Exception:
+    pass
 
+console = Console(stderr=True)
 app = typer.Typer()
 
 # Force Rich to always enable colors, even when running from a .pyz bundle
@@ -37,7 +37,10 @@ os.environ["TERM"] = "xterm-256color"
 
 app = typer.Typer(
     name="dworshak-env",
-    help=f"Store and retrieve plaintext, single-key configuration values to typical .env file. (v{__version__})",
+    help=(
+        "Store and retrieve plaintext, single-key configuration values to typical .env file. "
+        f"(v{__version__})"
+    ),
     no_args_is_help=True,
     add_completion=False,
     context_settings={"ignore_unknown_options": True, "help_option_names": ["-h", "--help"]},
@@ -100,7 +103,7 @@ def set(
     Store or update a .env configuration value (single-key).
     """
     if value is None:
-        typer.echo(f"Provided: None. No value saved.", err=True)
+        typer.echo("Provided: None. No value saved.", err=True)
         raise typer.Exit(code=1)
     env_mgr = DworshakEnv(path=path)
     existing_value = env_mgr.get(key=key)
