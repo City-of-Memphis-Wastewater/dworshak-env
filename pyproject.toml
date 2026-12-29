@@ -80,7 +80,7 @@ dev = [
     "flake8>=3.9.2",
     "isort>=5.11.5",
     "pyright>=1.1.414",
-    #"ruff>=0.17.8",
+    ruff>=0.17.8 ; platform_system == 'Linux' and platform_machine != 'aarch64'", # to avoid on termux
 ]
 
 [tool.setuptools.packages.find]
